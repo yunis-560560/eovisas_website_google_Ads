@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+@import "tailwindcss";
+@source "../resources";
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+span {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+a {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+.pi {
+    font-family: 'primeicons' !important;
+}
+
+:root {
+    --p-inputtext-focus-border-color: black !important;
+    --p-select-focus-border-color: black !important;
+    --p-textarea-focus-border-color: black !important;
+}
+.p-datepicker-day-selected, .p-select-option.p-select-option-selected.p-focus{
+    color: white !important;
+    background-color: black !important;
+}

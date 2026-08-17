@@ -239,6 +239,240 @@
         </aside>
     </div>
 
+    <!-- Company Legal & Registration Details Section -->
+    <section class="py-16 bg-white" id="legal-details">
+        <div class="max-w-5xl mx-auto px-4">
+            <!-- Section Header -->
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    Government Registered Business
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-3">
+                    Legal &amp; <span class="text-blue-600">Registration Details</span>
+                </h2>
+                <p class="text-gray-500 max-w-xl mx-auto text-base">
+                    Explore Overseas is a fully registered and compliant business operating under the laws of India.
+                </p>
+            </div>
+
+            <!-- GST Certificate Badge -->
+            <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl p-6 md:p-8 text-white mb-8 flex flex-col md:flex-row items-start md:items-center gap-6">
+                <div class="flex-shrink-0">
+                    <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="flex-1">
+                    <p class="text-blue-100 text-sm font-medium mb-1">Government of India — Form GST REG-06</p>
+                    <h3 class="text-xl font-bold mb-2">GST Registration Certificate</h3>
+                    <div class="flex flex-wrap gap-x-8 gap-y-2">
+                        <div>
+                            <span class="text-blue-200 text-xs uppercase tracking-wide">GST Identification Number</span>
+                            <p class="font-mono font-bold text-lg tracking-widest text-yellow-300">36HGJPK6027H1Z5</p>
+                        </div>
+                        <div>
+                            <span class="text-blue-200 text-xs uppercase tracking-wide">Date of Registration</span>
+                            <p class="font-semibold">07 January 2026</p>
+                        </div>
+                        <div>
+                            <span class="text-blue-200 text-xs uppercase tracking-wide">Type of Registration</span>
+                            <p class="font-semibold">Regular</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Details Grid -->
+            <div class="grid md:grid-cols-2 gap-6">
+
+                <!-- Company Identity -->
+                <div class="bg-gray-50 border border-gray-100 rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Company Identity</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 uppercase tracking-wide font-semibold mb-1">Legal Name</span>
+                            <span class="text-gray-800 font-semibold">PALLAPU PAVAN KUMAR</span>
+                        </div>
+                        <div class="h-px bg-gray-200"></div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 uppercase tracking-wide font-semibold mb-1">Trade Name</span>
+                            <span class="text-gray-800 font-semibold">Explore Overseas (eovisas)</span>
+                        </div>
+                        <div class="h-px bg-gray-200"></div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 uppercase tracking-wide font-semibold mb-1">Constitution of Business</span>
+                            <span class="text-gray-800 font-semibold">Proprietorship</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proprietor Details -->
+                <div class="bg-gray-50 border border-gray-100 rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Details of Proprietor</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 uppercase tracking-wide font-semibold mb-1">Name</span>
+                            <span class="text-gray-800 font-semibold">PALLAPU PAVAN KUMAR</span>
+                        </div>
+                        <div class="h-px bg-gray-200"></div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 uppercase tracking-wide font-semibold mb-1">Designation / Status</span>
+                            <span class="text-gray-800 font-semibold">Proprietor</span>
+                        </div>
+                        <div class="h-px bg-gray-200"></div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 uppercase tracking-wide font-semibold mb-1">Resident of State</span>
+                            <span class="text-gray-800 font-semibold">Telangana</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Principal Place of Business (Full Width) -->
+                <div class="md:col-span-2 bg-gray-50 border border-gray-100 rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Address of Principal Place of Business</h3>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 uppercase tracking-wide font-semibold mb-1">Floor / Flat No.</span>
+                            <span class="text-gray-800 font-semibold">SF 5&amp;6, Plot No. 148, Door No. 2-22-283/3F/NR, Second Floor</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 uppercase tracking-wide font-semibold mb-1">Premises / Building</span>
+                            <span class="text-gray-800 font-semibold">SAROJA COMPLEX</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 uppercase tracking-wide font-semibold mb-1">Road / Street</span>
+                            <span class="text-gray-800 font-semibold">Bhagyanagar Colony</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 uppercase tracking-wide font-semibold mb-1">Nearby Landmark</span>
+                            <span class="text-gray-800 font-semibold">Kukatpally</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 uppercase tracking-wide font-semibold mb-1">City / Town</span>
+                            <span class="text-gray-800 font-semibold">Hyderabad</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 uppercase tracking-wide font-semibold mb-1">District / State / PIN</span>
+                            <span class="text-gray-800 font-semibold">Medchal Malkajgiri, Telangana — 500072</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Our Office Locations -->
+            <div class="mt-8">
+                <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                    </svg>
+                    Our Office Locations
+                </h3>
+                <div class="grid md:grid-cols-3 gap-5">
+
+                    <!-- Hyderabad -->
+                    <a href="https://share.google/Vxr8m2QmdYe5HEnQD" target="_blank" rel="noopener noreferrer"
+                        class="group bg-white border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-blue-200 transition-all duration-200">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-9 h-9 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="text-white text-xs font-bold">HYD</span>
+                            </div>
+                            <h4 class="font-bold text-gray-900 group-hover:text-blue-600 transition-colors">Hyderabad</h4>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            2nd floor, No. 16, EXPLORE OVERSEAS | VISA CONSULTANCY in KUKATPALLY, Saroja Complex, Kukatpally Housing Board Rd, near Metro Station, Bhagya Nagar Colony, Kukatpally, Hyderabad, Telangana 500072
+                        </p>
+                        <div class="mt-3 flex items-center gap-1 text-blue-600 text-xs font-semibold">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+                            </svg>
+                            View on Maps
+                        </div>
+                    </a>
+
+                    <!-- Bangalore -->
+                    <a href="https://share.google/DssrbxCtDUrVeztbC" target="_blank" rel="noopener noreferrer"
+                        class="group bg-white border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-blue-200 transition-all duration-200">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-9 h-9 bg-indigo-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="text-white text-xs font-bold">BLR</span>
+                            </div>
+                            <h4 class="font-bold text-gray-900 group-hover:text-blue-600 transition-colors">Bangalore</h4>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            EXPLORE OVERSEAS | VISA CONSULTANCY in HSR Layout, 1st floor, 54/1, 24th main, Parangipalya Main Rd, beside my chicken centre and more, 2nd Sector, opposite, HSR Layout, Bengaluru, Karnataka 560102
+                        </p>
+                        <div class="mt-3 flex items-center gap-1 text-blue-600 text-xs font-semibold">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+                            </svg>
+                            View on Maps
+                        </div>
+                    </a>
+
+                    <!-- Mumbai -->
+                    <a href="https://share.google/0eV1ss7gVvoFpkoMt" target="_blank" rel="noopener noreferrer"
+                        class="group bg-white border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-blue-200 transition-all duration-200">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-9 h-9 bg-orange-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="text-white text-xs font-bold">MUM</span>
+                            </div>
+                            <h4 class="font-bold text-gray-900 group-hover:text-blue-600 transition-colors">Mumbai</h4>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Office no 1, Ground floor, Yashoda Building, 179/A, Lady Jamshedji Rd, opposite Airtel Gallery, behind Blue Dart Courier, Dadar West, Dadar, Mumbai, Maharashtra 400028
+                        </p>
+                        <div class="mt-3 flex items-center gap-1 text-blue-600 text-xs font-semibold">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+                            </svg>
+                            View on Maps
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Compliance Footer Note -->
+            <div class="mt-8 flex items-start gap-3 bg-blue-50 border border-blue-100 rounded-xl p-4">
+                <svg class="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/>
+                </svg>
+                <p class="text-blue-700 text-sm">
+                    This registration certificate is issued by the <strong>Government of India, Goods and Services Tax Network</strong>, and is required to be prominently displayed at all places of business in the State of Telangana.
+                </p>
+            </div>
+        </div>
+    </section>
+
     <section class="pb-16 bg-gray-50 pt-10">
         <div class="max-w-5xl mx-auto px-4">
             <div class="mb-12">
@@ -482,6 +716,7 @@
     </section>
 
     <!-- Visa Inquiry Dialog -->
+
     <Dialog v-model:visible="dialogInquiryForm" header="Visa Inquiry" modal class="p-dialog-custom w-[90vw] md:w-[500px]">
         <div class="flex flex-col gap-4">
             <p class="text-gray-600 mb-2">Please fill out the form below to inquire about the {{ pendingVisaTitle }} for {{ inquiryForm.country || 'your destination' }}.</p>

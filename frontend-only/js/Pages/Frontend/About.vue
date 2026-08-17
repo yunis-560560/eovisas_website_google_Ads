@@ -482,7 +482,7 @@
     </section>
 
     <!-- Visa Inquiry Dialog -->
-    <Dialog v-model:visible="dialogInquiryForm" header="Visa Inquiry" modal class="p-dialog-custom mx-5 w-full md:w-[500px]">
+    <Dialog v-model:visible="dialogInquiryForm" header="Visa Inquiry" modal class="p-dialog-custom w-[90vw] md:w-[500px]">
         <div class="flex flex-col gap-4">
             <p class="text-gray-600 mb-2">Please fill out the form below to inquire about the {{ pendingVisaTitle }} for {{ inquiryForm.country || 'your destination' }}.</p>
             <form @submit.prevent="submitInquiry" class="space-y-4">
@@ -557,7 +557,7 @@
                     <DatePicker v-model="inquiryForm.travelDate" class="w-full" showIcon iconDisplay="input" required />
                 </div>
                 <div class="flex gap-4 mt-6">
-                    <Button type="submit" label="Submit" severity="contrast" class="w-full !bg-primary-600 !text-white" />
+                    <Button type="submit" label="Submit" :loading="isSubmitting" severity="contrast" class="w-full !bg-primary-600 !text-white" />
                     <a :href="`tel:${siteSettings?.contactNumbers}`" class="w-full block">
                         <Button type="button" label="Inquiry Call" icon="pi pi-phone" severity="secondary" class="w-full" />
                     </a>
@@ -570,6 +570,7 @@
 
 <script setup lang="ts">
 import { Head, usePage } from '@inertiajs/vue3';
+import { incrementHappyClients } from '@inertiajs/vue3';
 import FrontLayout from '@/Layouts/FrontLayout.vue'
 import { computed, ref, onMounted, onUnmounted } from 'vue';
 import { useForm } from '@inertiajs/vue3';
@@ -663,7 +664,15 @@ const handleCountryClickOutside = (event: MouseEvent) => {
 const openVisaInquiry = () => {
     const destElem = document.getElementById('val-destination');
     const visaTypeElem = document.getElementById('val-visa-type');
-    const countryName = destElem ? destElem.innerText : '';
+    
+    let countryName = '';
+    const triggerTextElem = document.querySelector('#destination-trigger .trigger-text');
+    if (triggerTextElem && triggerTextElem.innerText && triggerTextElem.innerText !== 'Select destination country...') {
+        countryName = triggerTextElem.innerText.trim();
+    } else if (destElem) {
+        countryName = destElem.innerText.trim();
+    }
+
     const rawVisaType = visaTypeElem ? visaTypeElem.innerText : '';
     
     let mappedVisaType = '';
@@ -682,7 +691,14 @@ const openVisaInquiry = () => {
     dialogInquiryForm.value = true;
 };
 
+const isSubmitting = ref(false);
+
 const submitInquiry = async () => {
+    // Fallback if they typed a country but didn't select from dropdown
+    if (!inquiryForm.value.country && countrySearch.value) {
+        inquiryForm.value.country = countrySearch.value;
+    }
+
     if (!inquiryForm.value.country) {
         toast.add({ severity: 'warn', summary: 'Missing Field', detail: 'Please select a country to travel.', life: 3000 });
         return;
@@ -693,18 +709,27 @@ const submitInquiry = async () => {
     }
 
     const rawDate = inquiryForm.value.travelDate;
-    const travelDateFormatted = rawDate
-        ? new Date(rawDate).toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' })
-        : '';
+    let travelDateFormatted = '';
+    if (rawDate) {
+        try {
+            travelDateFormatted = new Date(rawDate).toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        } catch (e) {
+            travelDateFormatted = String(rawDate);
+        }
+    }
 
-    const params = new URLSearchParams({
+    const payload = {
         name:       inquiryForm.value.name,
         mobile:     inquiryForm.value.mobile,
         email:      inquiryForm.value.email,
         country:    inquiryForm.value.country,
         visaType:   inquiryForm.value.visaType,
         travelDate: travelDateFormatted
-    });
+    };
+
+    const params = new URLSearchParams(payload);
+    
+    isSubmitting.value = true;
 
     try {
         await fetch(`${GOOGLE_SHEET_URL}?${params.toString()}`, {
@@ -712,16 +737,18 @@ const submitInquiry = async () => {
             mode: 'no-cors'
         });
 
+        incrementHappyClients();
         toast.add({ severity: 'success', summary: 'Success', detail: 'Inquiry submitted successfully. Our team will contact you soon.', life: 4000 });
+        
+        dialogInquiryForm.value = false;
+        inquiryForm.value = { name: '', mobile: '', email: '', country: '', visaType: '', travelDate: null };
+        countrySearch.value = '';
+        showCountryDropdown.value = false;
     } catch (err) {
         toast.add({ severity: 'error', summary: 'Error', detail: 'Failed to submit inquiry. Please try again.', life: 4000 });
-        return;
+    } finally {
+        isSubmitting.value = false;
     }
-
-    dialogInquiryForm.value = false;
-    inquiryForm.value = { name: '', mobile: '', email: '', country: '', visaType: '', travelDate: null };
-    countrySearch.value = '';
-    showCountryDropdown.value = false;
 };
 
 const error = computed(() => {

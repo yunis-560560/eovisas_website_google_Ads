@@ -11,6 +11,8 @@ const countryData = computed(() => props.country);
 const HowItWorks = computed(() => {
     return countryData.value.how_it_work;
 });
+
+defineEmits(['open-inquiry']);
 </script>
 
 
@@ -20,7 +22,7 @@ const HowItWorks = computed(() => {
         </h2>
         <p class="text-gray-600 text-lg text-center lg:w-2/3 mx-auto mb-10" v-if="HowItWorks.subheading" v-html="HowItWorks.subheading">
         </p>
-        <div class="grid grid-cols-1 lg:grid-cols-3">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div class="bg-white shadow-lg border-black p-6 border" v-for="(step, index) in HowItWorks.steps" :key="index">
                 <div class="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center mb-4">
                     0{{ index + 1 }}
@@ -30,9 +32,9 @@ const HowItWorks = computed(() => {
             </div>
         </div>
         <div class="text-center mt-10">
-            <Link class="bg-black text-white px-6 py-3 rounded-lg text-lg" href="/register">
+            <button class="bg-black text-white px-6 py-3 rounded-lg text-lg cursor-pointer" @click="$emit('open-inquiry')">
             Register now
-            </Link>
+            </button>
         </div>
     </div>
 </template>

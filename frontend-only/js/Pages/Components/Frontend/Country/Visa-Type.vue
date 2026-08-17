@@ -185,7 +185,7 @@
         </div>
     </Dialog>
 
-    <Dialog v-model:visible="dialogInquiryForm" header="Visa Inquiry" modal class="p-dialog-custom mx-5 w-full md:w-[500px]">
+    <Dialog v-model:visible="dialogInquiryForm" header="Visa Inquiry" modal class="p-dialog-custom w-[90vw] md:w-[500px]">
         <div class="flex flex-col gap-4">
             <p class="text-gray-600 mb-2">Please fill out the form below to inquire about the {{ pendingVisaTitle }} for {{ countryData.name }}.</p>
             <form @submit.prevent="submitInquiry" class="space-y-4">
@@ -260,7 +260,7 @@
                     <DatePicker v-model="inquiryForm.travelDate" class="w-full" showIcon iconDisplay="input" required />
                 </div>
                 <div class="flex gap-4 mt-6">
-                    <Button type="submit" label="Submit" severity="contrast" class="w-full !bg-primary-600 !text-white" />
+                    <Button type="submit" label="Submit" :loading="isSubmitting" severity="contrast" class="w-full !bg-primary-600 !text-white" />
                     <a :href="`tel:${siteSettings.contactNumbers}`" class="w-full block">
                         <Button type="button" label="Inquiry Call" icon="pi pi-phone" severity="secondary" class="w-full" />
                     </a>
@@ -271,7 +271,7 @@
 </template>
 
 <script setup lang="ts">
-import { Link, router, useForm, usePage } from '@inertiajs/vue3';
+import { Link, router, useForm, usePage, incrementHappyClients } from '@inertiajs/vue3';
 import { computed, onBeforeMount, onMounted, onBeforeUnmount, ref } from 'vue';
 import generateApplicationToken from '../../../../routes/generate-application-token';
 import signUp from '../../../../routes/register';
@@ -376,7 +376,14 @@ const handleCountryClickOutside = (event: MouseEvent) => {
 // 🔗 Paste your Google Apps Script Web App URL here
 const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbycGUiDF8sFg2MiHrwSjQ90E8-EX5IzKaoHTSF0cgRsCkKAufGDWl6Q5psPYDTVVxvx/exec';
 
+const isSubmitting = ref(false);
+
 const submitInquiry = async () => {
+    // Fallback if they typed a country but didn't select from dropdown
+    if (!inquiryForm.value.country && countrySearch.value) {
+        inquiryForm.value.country = countrySearch.value;
+    }
+
     if (!inquiryForm.value.country) {
         toast.add({
             severity: 'warn',
@@ -399,9 +406,14 @@ const submitInquiry = async () => {
 
     // Format travel date nicely
     const rawDate = inquiryForm.value.travelDate;
-    const travelDateFormatted = rawDate
-        ? new Date(rawDate).toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' })
-        : '';
+    let travelDateFormatted = '';
+    if (rawDate) {
+        try {
+            travelDateFormatted = new Date(rawDate).toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        } catch (e) {
+            travelDateFormatted = String(rawDate);
+        }
+    }
 
     const payload = {
         name:       inquiryForm.value.name,
@@ -412,15 +424,9 @@ const submitInquiry = async () => {
         travelDate: travelDateFormatted
     };
 
-    // GET request with query params — most reliable for Apps Script (no CORS issues)
-    const params = new URLSearchParams({
-        name:       payload.name,
-        mobile:     payload.mobile,
-        email:      payload.email,
-        country:    payload.country,
-        visaType:   payload.visaType,
-        travelDate: payload.travelDate
-    });
+    const params = new URLSearchParams(payload);
+    
+    isSubmitting.value = true;
 
     try {
         await fetch(`${GOOGLE_SHEET_URL}?${params.toString()}`, {
@@ -428,12 +434,25 @@ const submitInquiry = async () => {
             mode: 'no-cors'
         });
 
+        incrementHappyClients();
         toast.add({
             severity: 'success',
             summary: 'Success',
             detail: 'Inquiry submitted successfully. Our team will contact you soon.',
             life: 4000
         });
+        
+        dialogInquiryForm.value = false;
+        inquiryForm.value = {
+            name: '',
+            mobile: '',
+            email: '',
+            country: '',
+            visaType: '',
+            travelDate: null
+        };
+        countrySearch.value = '';
+        showCountryDropdown.value = false;
     } catch (err) {
         toast.add({
             severity: 'error',
@@ -441,20 +460,9 @@ const submitInquiry = async () => {
             detail: 'Failed to submit inquiry. Please try again.',
             life: 4000
         });
-        return;
+    } finally {
+        isSubmitting.value = false;
     }
-
-    dialogInquiryForm.value = false;
-    inquiryForm.value = {
-        name: '',
-        mobile: '',
-        email: '',
-        country: '',
-        visaType: '',
-        travelDate: null
-    };
-    countrySearch.value = '';
-    showCountryDropdown.value = false;
 };
 
 
@@ -686,6 +694,18 @@ const continueAsGuest = () => {
     dialogVisible.value = false;
     redirectToVisa(selectedVisaType.value,  selectedApplyType.value);
 };
+
+const openInquiryForm = () => {
+    const countryName = countryData.value.name;
+    pendingVisaTitle.value = 'Visa';
+    inquiryForm.value.visaType = '';
+    inquiryForm.value.country = countryName;
+    countrySearch.value = countryName;
+    showCountryDropdown.value = false;
+    dialogInquiryForm.value = true;
+};
+
+defineExpose({ openInquiryForm });
 </script>
 
 

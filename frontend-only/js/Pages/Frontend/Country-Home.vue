@@ -13,9 +13,9 @@
         </div>
 
         <!-- Visa Type -->
-        <Visa-Type :country="country" v-if="country.visa_types" />
+        <Visa-Type ref="visaTypeRef" :country="country" v-if="country.visa_types" />
         <!-- How it works -->
-        <How-It-Works v-if="country.how_it_work" :country="country" />
+        <How-It-Works v-if="country.how_it_work" :country="country" @open-inquiry="() => visaTypeRef?.openInquiryForm()" />
         <!-- Why Choose Us section -->
         <Why-Choose-Us v-if="country.why_choose_us" :country="country" />
         <!-- Testimonials -->
@@ -30,8 +30,11 @@ import VisaType from '../Components/Frontend/Country/Visa-Type.vue';
 import HowItWorks from '../Components/Frontend/Country/How-It-Works.vue';
 import { usePage, Head } from '@inertiajs/vue3';
 import FrontLayout from '@/Layouts/FrontLayout.vue';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 const { props } = usePage();
+
+const visaTypeRef = ref<any>(null);
+
 const country = computed(() => {
     return props.country as any;
 });

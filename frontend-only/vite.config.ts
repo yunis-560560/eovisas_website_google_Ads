@@ -8,7 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { run } from "vite-plugin-run";
 
 export default defineConfig({
-    base: '/eovisas_website_google_Ads/',
+    base: process.env.NODE_ENV === 'production' ? '/eovisas_website_google_Ads/' : '/',
     optimizeDeps: {
         exclude: [
             "@mediapipe/tasks-vision"
